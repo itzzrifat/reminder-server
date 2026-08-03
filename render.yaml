@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: reminder-live-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DRY_RUN
+        value: "0"
